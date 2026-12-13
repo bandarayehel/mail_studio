@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mail Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#090c17;--card:#111827;--inner:#0c1322;--ink:#f1f5ff;--muted:#a4b2cc;--line:#28344d;--accent:#a083ff;--cyan:#52dec7;--danger:#ff9eb3}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 12% 0,#252049,transparent 48%),var(--bg);min-height:100vh}main{width:min(1180px,100%);margin:auto;padding:24px clamp(16px,4vw,36px) 64px}nav,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:850;letter-spacing:.02em;font-size:20px}.logo{display:inline-grid;place-items:center;width:38px;height:38px;margin-right:8px;border-radius:12px;background:linear-gradient(140deg,#9672ff,#3e44ab);color:white}.tag,.badge{padding:4px 10px;border-radius:99px;background:#20263f;color:#d4c9ff;font-size:12px;font-weight:750}.tag.live{color:#8ef1d8;background:#164139}section{margin-top:18px}.hero,.panel,.stat{border:1px solid var(--line);border-radius:18px;background:var(--card)}.hero{padding:30px;background:radial-gradient(circle at 95% 5%,#38306a,transparent 50%),linear-gradient(130deg,#211b44,#131b2d);position:relative;overflow:hidden}h1,h2,p{margin:0}h1{font-size:clamp(28px,5vw,48px);line-height:1.13;letter-spacing:-.035em;margin:8px 0 10px}h2{font-size:18px;margin-bottom:9px}.eyebrow{color:#c4afff;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:850}p,small,.muted{color:var(--muted)}small{display:block;margin-top:5px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat,.panel{padding:18px}.stat strong{display:block;color:var(--cyan);font-size:26px;line-height:1.2;margin:4px 0}.grid{display:grid;grid-template-columns:1.17fr .83fr;gap:14px;align-items:start}.stack{display:grid;gap:14px}label{display:block;font-weight:680;margin-top:11px}input:not([type=checkbox]),textarea{font:inherit;width:100%;background:var(--inner);border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--ink);margin-top:4px}textarea{min-height:92px;resize:vertical}#body{min-height:166px}input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button,.file{font:inherit;font-weight:760;border:1px solid transparent;border-radius:10px;padding:9px 13px;cursor:pointer;background:#b29bff;color:#17102e}.secondary,.file{color:var(--ink);border-color:var(--line);background:#202940}.file{display:inline-block;margin:0}.file input{display:none}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.preview{margin-top:10px;padding:14px;border:1px dashed #465474;border-radius:12px;background:#0e1525;overflow-wrap:anywhere}.preview p{white-space:pre-wrap;margin-top:9px}.notice{margin-top:14px;padding:10px 12px;border-radius:10px;background:#1e3045;color:#dbe9fb}.notice.bad{color:var(--danger);background:#3b2337}.consent{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}.consent input{margin-top:3px}.table{overflow:auto}table{width:100%;border-collapse:collapse;min-width:590px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 6px;font-size:13px}td:first-child{overflow-wrap:anywhere;max-width:270px}th{color:var(--muted)}td button{padding:4px 8px;font-size:12px}.mode{margin-top:8px;color:var(--muted);font-size:12px}@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:22px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:20px}.stat span{font-size:12px}}
+</style>
+</head>
+<body><main>
+<nav><div class="brand"><span class="logo" aria-hidden="true">✉</span>Mail Studio</div><div class="row"><span id="mode" class="tag">Connecting…</span><button type="button" id="refresh" class="secondary">Refresh status</button></div></nav>
+<section class="hero"><div class="eyebrow">Owner workspace · Asia/Colombo</div><h1>Write now. Send later.</h1><p>Schedule private, individual emails from your Gmail account.</p><div id="clock" class="mode"></div></section>
+<section class="stats" aria-label="Campaign metrics"><div class="stat"><span>Daily quota left</span><strong id="quota">—</strong><small>Personal Apps Script cap: 100</small></div><div class="stat"><span>Pending jobs</span><strong id="pending">—</strong><small>Scheduled or processing</small></div><div class="stat"><span>Handed to Gmail</span><strong id="sent">—</strong><small>Not delivery confirmation</small></div></section>
+<div id="notice" class="notice" role="status" hidden></div>
+<section class="grid">
+<div class="stack">
+<div class="panel"><div class="eyebrow">01 · Audience</div><h2>Recipients <span id="count" class="badge">0 / 100</span></h2><p>Only add people who've agreed to receive your emails.</p><label for="recipients">Email addresses</label><textarea id="recipients" placeholder="alex@example.com&#10;sam@example.com" spellcheck="false"></textarea><small>One per line, or use commas. Duplicate addresses are removed.</small><div class="actions"><label class="file">Import CSV<input type="file" id="csv" accept=".csv,text/csv"></label><button type="button" class="secondary" id="clear">Clear addresses</button></div></div>
+<div class="panel"><div class="eyebrow">02 · Message</div><h2>Compose email</h2><label for="subject">Subject</label><input id="subject" type="text" maxlength="140" placeholder="Your subject line"><label for="body">Message</label><textarea id="body" maxlength="5000" placeholder="Write your email here…"></textarea><small>Plain text. Each recipient receives a separate email.</small></div>
+</div>
+<div class="stack">
+<div class="panel"><div class="eyebrow">03 · Review</div><h2>Live preview</h2><div class="preview"><strong id="previewSubject">No subject yet</strong><p id="previewBody">Your message appears here as you type.</p></div><div class="actions"><button type="button" class="secondary" id="test" data-op>Send test to myself</button></div><small>No recipients from your list are included in a self-test.</small></div>
+<div class="panel"><div class="eyebrow">04 · Send later</div><h2>Schedule</h2><label for="at">Date &amp; time (Sri Lanka)</label><input type="datetime-local" id="at"><label class="consent"><input type="checkbox" id="ok">I reviewed this email and these recipients agreed to receive it.</label><div class="actions"><button type="button" id="schedule" data-op>Review &amp; schedule</button><button type="button" id="scheduleTest" class="secondary" data-op>Schedule self-test</button></div><small>Google runs the queue in the cloud. Sends can start a little late. An unsent job will wait if its quota is insufficient.</small></div>
+</div></section>
+<section class="panel"><div class="row"><div><div class="eyebrow">05 · Tracking</div><h2>Campaign history</h2></div><span class="badge">Latest 80</span></div><div class="table"><table><thead><tr><th>Subject</th><th>Scheduled (LK)</th><th>Status</th><th>Sent / total</th><th>Action</th></tr></thead><tbody id="history"></tbody></table></div><small>“Needs review” means a send was interrupted or errored. Check Gmail Sent before retrying to avoid duplicates.</small></section>
+</main>
+<script>
+'use strict';
+const live=typeof google!=='undefined'&&!!google.script?.run;
+const id=x=>document.getElementById(x);
+const email=/^[^\s@,;<>]+@[^\s@,;.<>]+(?:\.[^\s@,;.<>]+)+$/;
+const states=['Scheduled','Waiting for quota','Processing'];
+let busy=false,lastState=null,token='';
+let demo={owner:'owner@example.com',quota:100,installed:true,pending:0,sent:0,jobs:[]};
+const lk=ms=>new Date(ms+19800000).toISOString().slice(0,16);
+const newToken=()=>globalThis.crypto?.randomUUID?.() || 'mailstudio-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+document.querySelectorAll('#recipients,#subject,#body,#at,#ok').forEach(x=>x.addEventListener('input',()=>{token='';preview()}));
+function notice(text,bad=false){const n=id('notice');n.hidden=false;n.textContent=text;n.className='notice'+(bad?' bad':'');}
+function split(raw){return [...new Set(raw.split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean))];}
+function preview(){const list=split(id('recipients').value);id('count').textContent=list.length+' / 100';id('previewSubject').textContent=id('subject').value.trim()||'No subject yet';id('previewBody').textContent=id('body').value.trim()||'Your message appears here as you type.';}
+function api(method,...args){
+  if(live)return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[method](...args));
+  return Promise.resolve().then(()=>{
+    if(method==='state')return {...demo,clock:lk(Date.now()).replace('T',' '),pending:demo.jobs.filter(j=>states.includes(j.status)).length};
+    if(method==='sendTest')return demo.owner;
+    if(method==='queueCampaign'){const p=args[0],j={id:p.token,subject:p.subject,at:p.at.replace('T',' '),status:'Scheduled',sent:0,size:p.test?1:p.to.length,test:p.test};demo.jobs.unshift(j);return j;}
+    if(method==='cancelCampaign'){demo.jobs.find(j=>j.id===args[0]).status='Canceled';return true;}
+  });
+}
+function cell(row,t){const node=document.createElement('td');node.textContent=t;row.append(node);return node;}
+function render(s){
+  lastState=s;
+  id('mode').textContent=live?'Private · Gmail connected':'Demo · no email sent';
+  id('mode').classList.toggle('live',live);
+  id('clock').textContent=(live?s.owner:'Local demo')+' · '+s.clock+' LK'+(s.installed?'':' · Scheduler not installed');
+  id('quota').textContent=s.quota;id('pending').textContent=s.pending;id('sent').textContent=s.sent;
+  const h=id('history');h.replaceChildren();
+  if(!s.jobs.length){const row=h.insertRow();cell(row,'No campaigns yet.').colSpan=5;return;}
+  for(const j of s.jobs){const row=h.insertRow();cell(row,(j.test?'[Self-test] ':'')+j.subject);cell(row,j.at);cell(row,j.status+(j.issues?' ('+j.issues+')':''));cell(row,j.sent+' / '+j.size);const end=cell(row,'');if(states.includes(j.status)){const b=document.createElement('button');b.className='secondary';b.textContent='Cancel';b.addEventListener('click',()=>{if(confirm('Cancel any remaining sends for this job?'))work(async()=>{await api('cancelCampaign',j.id);notice('Job canceled. Emails already submitted cannot be recalled.');});});end.append(b);}else end.textContent='—';}
+}
+async function refresh(){render(await api('state'));}
+async function work(fn){if(busy)return;busy=true;document.querySelectorAll('[data-op]').forEach(b=>b.disabled=true);try{await fn();await refresh();}catch(e){notice(e.message||String(e),true);}finally{busy=false;document.querySelectorAll('[data-op]').forEach(b=>b.disabled=false);}}
+function form(){const subject=id('subject').value.trim(),body=id('body').value.trim();if(!subject||!body)throw Error('Fill in both subject and message.');return {subject,body};}
+function schedule(test){work(async()=>{
+  const p={...form(),at:id('at').value,test,to:split(id('recipients').value),approved:id('ok').checked};
+  if(!p.at||p.at<=lk(Date.now()))throw Error('Choose a future Sri Lanka date and time.');
+  if(!test&&(!p.to.length||p.to.length>100||p.to.some(x=>!email.test(x))))throw Error('Enter 1–100 valid email addresses.');
+  if(!test&&!p.approved)throw Error('Confirm that you reviewed the email and have recipient permission.');
+  const n=test?1:p.to.length;
+  if(!confirm((live?'Schedule ':'Simulate scheduling ')+n+' individual '+(n===1?'email':'emails')+' at '+p.at.replace('T',' ')+' Sri Lanka time?'+(test?' Only your own inbox will be used.':'')))return;
+  if (!token || !token.startsWith(test?'test-':'live-')) token=(test?'test-':'live-')+newToken(); p.token=token;
+  const result=await api('queueCampaign',p);
+  notice((live?'Scheduled: ':'Demo only: ')+result.size+' recipient(s).'+(lastState&&lastState.quota<n?' Current quota is low; it will be checked again at send time.':''));
+});}
+id('test').onclick=()=>work(async()=>{const p=form();if(!confirm(live?'Send this test now to your own Gmail inbox only?':'Simulate sending a test? No email will be sent.'))return;const to=await api('sendTest',p);notice(live?'Test submitted to Gmail for '+to+'.':'Demo only. No email was sent.');});
+id('schedule').onclick=()=>schedule(false);id('scheduleTest').onclick=()=>schedule(true);id('refresh').onclick=()=>work(async()=>{});
+id('clear').onclick=()=>{id('recipients').value='';token='';preview();};
+function csvRows(raw){
+  const rows=[];let row=[],field='',quoted=false;
+  for(let i=0;i<raw.length;i++){const ch=raw[i];if(ch==='"'){if(quoted&&raw[i+1]==='"'){field+='"';i++;}else if(quoted||!field)quoted=!quoted;else field+=ch;}else if(!quoted&&(ch===','||ch===';'||ch==='\t')){row.push(field.trim());field='';}else if(!quoted&&(ch==='\r'||ch==='\n')){if(ch==='\r'&&raw[i+1]==='\n')i++;row.push(field.trim());rows.push(row);row=[];field='';}else field+=ch;}
+  if(quoted)throw Error('CSV contains an unfinished quoted field.');
+  row.push(field.trim());rows.push(row);
+  return rows.filter(r=>r.some(Boolean));
+}
+id('csv').onchange=async event=>{const file=event.target.files[0];if(!file)return;try{
+  if(file.size>500000)throw Error('Use a CSV smaller than 500 KB.');
+  const rows=csvRows((await file.text()).replace(/^\uFEFF/,''));
+  const col=rows[0]?.findIndex(v=>/^(e-?mail(?:[ _-]?address)?)$/i.test(v))??-1;
+  const values=col>=0?rows.slice(1).map(row=>row[col]||''):rows.flat();
+  const found=values.map(v=>v.toLowerCase()).filter(v=>email.test(v));
+  if(!found.length)throw Error('No addresses found. Use an email column or one address per line.');
+  const merged=[...new Set(split(id('recipients').value).concat(found))];
+  if(merged.length>100)throw Error('Import would exceed 100 addresses. Nothing was added.');
+  id('recipients').value=merged.join('\n');token='';preview();notice('CSV imported. '+merged.length+' unique address(es) total.');
+}catch(e){notice(e.message,true);}finally{event.target.value='';}};
+id('at').value=lk(Date.now()+5*60000);preview();refresh().catch(e=>notice(e.message,true));if(live)setInterval(()=>{if(!busy)refresh().catch(()=>{});},30000);
+</script>
+</body></html>

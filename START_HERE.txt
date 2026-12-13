@@ -1,0 +1,43 @@
+MAIL STUDIO | Private Gmail scheduler
+=====================================
+මෙය Google Apps Script එක්ක වැඩ කරන source package එකක්.
+දැනට ඔයාගේ Gmail එකට connect කරලා හෝ email එකක් යවලා නැහැ.
+
+1. ZIP එක extract කරන්න. Index.html file එක browser එකෙන් open කළොත් demo
+   mode එකේ UI එක test කරන්න පුළුවන්. Demo එකෙන් කිසිම email එකක් යන්නේ නැහැ.
+2. https://script.google.com/ විවෘත කර ඔයාට send කරන්න අවශ්‍ය Gmail account
+   එකෙන් sign in වෙලා New project ඔබන්න. Code.gs එකට ZIP එකේ Code.gs paste කරන්න.
+3. Editor එකේ + → HTML → Index කියලා file එකක් හදලා Index.html content paste කරන්න.
+4. Project Settings → Show "appsscript.json" manifest file in editor on කරන්න.
+   Editor එකේ appsscript.json content ZIP එකේ manifest එකෙන් replace කරන්න.
+5. Save කර function dropdown එකෙන් setup තෝරා Run ඔබන්න. Google consent
+   screen එකේ නිවැරදි account එක සහ permissions review කර authorize කරන්න.
+   Setup private Google Sheet එකයි queue trigger එකයි හදනවා. Email යවන්නේ නැහැ.
+6. Deploy → New deployment → Web app. Execute as: User accessing the web app.
+   Who has access: Only myself. වෙන access option එකක් තෝරන්න එපා.
+   Deploy කර ලැබෙන /exec URL එක ඒ Gmail account එකෙන්ම open කරන්න.
+   Dashboard එක, Apps Script project එක සහ Queue Sheet එක වෙන අයට share කරන්න එපා.
+7. Subject එකයි Message එකයි දාලා Send test to myself ඔබන්න. Confirm කළාම
+   ඔයාගේම Gmail inbox එකට විතරක් test email එක යවයි. Inbox/Sent හෝ Spam බලන්න.
+8. ඉන්පස්සේ ලංකාවේ වෙලාවෙන් මිනිත්තු කිහිපයකට ඉදිරියෙන් වෙලාවක් දාලා
+   Schedule self-test ඔබන්න. ඒක cloud scheduling test එක. History එක Refresh කරන්න.
+9. ඇත්ත campaign එකකට opt-in addresses add කරන්න හෝ email header එකක් සහිත CSV
+   import කරන්න. Preview, date/time, consent check කර Review & schedule ඔබන්න.
+   Sample CSV එකේ example.com addresses demo වලට විතරයි; live send කරන්න එපා.
+
+No passwords or app passwords are required. Authorize on Google's own screen.
+Each recipient receives a separate email. Personal Apps Script accounts have a
+100-recipient quota per day; self-tests consume quota too. The scheduler checks
+the remaining quota before it starts a campaign. A waiting job can send later
+when capacity returns. Cancel it in History if it should no longer go out.
+Timing is best effort, not an exact delivery guarantee. "Sent" means MailApp
+accepted the send call, not that the recipient received or opened the email.
+If an attempt is uncertain, the job is marked Needs review and never retries
+that recipient automatically; check Gmail Sent before scheduling it again.
+Cancel stops pending recipients, not messages already submitted.
+Uninstall: cancel any pending jobs, then remove the processQueue_ trigger in
+Apps Script → Triggers, and archive the deployment if no longer needed.
+To redeploy code changes: Deploy → Manage deployments → Edit → New version.
+
+Google Web Apps: https://developers.google.com/apps-script/guides/web
+Apps Script Quotas: https://developers.google.com/apps-script/guides/services/quotas
